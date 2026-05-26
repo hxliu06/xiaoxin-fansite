@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>账号中心 · 蜡笔小新粉丝站</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+
+        /* ====================== 主题颜色变量 ====================== */
+        :root {
+            --bg: #f5f0e8;
+            --card: #ffffff;
+            --text: #333;
+            --nav: #c41e3a;
+            --main: #c41e3a;
+            --tagBg: #fef7e0;
+        }
+
+        body.yellow-orange {
+            --bg: #fff3cd;
+            --card: #fff8e1;
+            --text: #856404;
+            --nav: #ffc107;
+            --main: #fd7e14;
+            --tagBg: #ffeeba;
+        }
+
+        body.blue {
+            --bg: #e3f2fd;
+            --card: #ffffff;
+            --text: #222;
+            --nav: #1976d2;
+            --main: #1976d2;
+            --tagBg: #bbdefb;
+        }
+
+        body{
+            font-family:Microsoft YaHei, 'Segoe UI', sans-serif;
+            background:var(--bg);
+            color:var(--text);
+            transition: all 0.3s;
+        }
+
+        /* ========== 导航栏（统一版） ========== */
+        .navbar {
+            background-color: var(--nav);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            color: #ffde00;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffde00;
+        }
+
+        .nav-links a.active {
+            color: #ffde00;
+            border-bottom: 2px solid #ffde00;
+        }
+
+        /* 主体 */
+        .wrap{
+            width:100%;
+            min-height:80vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:20px;
+        }
+        .box{
+            width:100%;
+            max-width:420px;
+            background:var(--card);
+            border-radius:16px;
+            padding:35px;
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+        }
+        .tab{
+            display:flex;
+            border-bottom:1px solid #eee;
+            margin-bottom:25px;
+        }
+        .tab-item{
+            flex:1;
+            text-align:center;
+            line-height:40px;
+            cursor:pointer;
+            font-size:16px;
+        }
+        .tab-item.active{
+            color:var(--main);
+            border-bottom:2px solid var(--main);
+        }
+        .form-panel{display:none;}
+        .form-panel.show{display:block;}
+        .input-item{margin-bottom:18px;}
+        .input-item input{
+            width:100%;
+            padding:12px 15px;
+            border:1px solid #ddd;
+            border-radius:8px;
+            font-size:15px;
+        }
+        .error-msg{
+            font-size:13px;
+            color:var(--main);
+            margin-top:5px;
+            display:none;
+        }
+        .btn{
+            width:100%;
+            padding:12px;
+            background:var(--main);
+            color:#fff;
+            border:none;
+            border-radius:8px;
+            font-size:16px;
+            cursor:pointer;
+            margin-top:10px;
+        }
+
+        /* 页脚 */
+        .footer {
+            background: var(--nav);
+            color: #fff;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-top: 2px solid rgba(255,255,255,0.2);
+        }
+
+        /* 主题按钮 */
+        .theme-group {
+            display: flex;
+            gap: 6px;
+        }
+        .theme-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-container">
+        <div style="display:flex; align-items:center; gap:8px;">
+  <!-- 放大版 MP4 装饰 -->
+  <video src="images/111.mp4" 
+         autoplay loop muted playsinline
+         style="width:60px; height:auto; pointer-events:none; background:transparent; transform:scale(1.1); transform-origin:center;"
+         alt="装饰动画"></video>
+
+  <a href="index.html" class="logo">蜡笔小新</a>
+</div>
+        <ul class="nav-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="characters.html">内容</a></li>
+            <li><a href="login.html" class="active">账号中心</a></li>
+            <li><a href="comment.html">粉丝留言</a></li>
+        </ul>
+
+        <!-- 主题切换按钮 -->
+        <div class="theme-group">
+            <button class="theme-btn" style="background:#c41e3a" onclick="setTheme('default')" title="默认红"></button>
+            <button class="theme-btn" style="background:#ffc107" onclick="setTheme('yellow-orange')" title="小新黄橙"></button>
+            <button class="theme-btn" style="background:#1976d2" onclick="setTheme('blue')" title="春日部蓝"></button>
+        </div>
+    </div>
+</nav>
+
+<div class="wrap">
+    <div class="box">
+        <div class="tab">
+            <div class="tab-item active" onclick="switchTab(0)">登录</div>
+            <div class="tab-item" onclick="switchTab(1)">注册</div>
+        </div>
+
+        <!-- 登录面板 -->
+        <div class="form-panel show" id="loginPanel">
+            <div class="input-item">
+                <input type="text" id="loginUser" placeholder="账号4-16位字母数字下划线">
+                <div class="error-msg" id="loginUserErr">账号格式不符合要求</div>
+            </div>
+            <div class="input-item">
+                <input type="password" id="loginPwd" placeholder="密码6-16位字符">
+                <div class="error-msg" id="loginPwdErr">密码格式不符合要求</div>
+            </div>
+            <button class="btn" onclick="login()">立即登录</button>
+        </div>
+
+        <!-- 注册面板 -->
+        <div class="form-panel" id="regPanel">
+            <div class="input-item">
+                <input type="text" id="regUser" placeholder="账号4-16位字母数字下划线">
+                <div class="error-msg" id="regUserErr">账号格式不符合要求</div>
+            </div>
+            <div class="input-item">
+                <input type="password" id="regPwd" placeholder="密码6-16位字符">
+                <div class="error-msg" id="regPwdErr">密码格式不符合要求</div>
+            </div>
+            <div class="input-item">
+                <input type="password" id="rePwd" placeholder="确认密码">
+                <div class="error-msg" id="rePwdErr">两次密码不一致</div>
+            </div>
+            <button class="btn" onclick="register()">立即注册</button>
+        </div>
+    </div>
+</div>
+
+<!-- 页脚 -->
+<div class="footer">
+    <p>© 2026 小刘制作 · 蜡笔小新粉丝站 | 仅供学习交流使用</p>
+    <p class="contact">联系方式：<a href="mailto:2857097430@qq.com">2857097430@qq.com</a></p>
+</div>
+
+<script>
+    const userReg = /^[a-zA-Z0-9_]{4,16}$/;
+    const pwdReg = /^.{6,16}$/;
+
+    // 切换标签
+    function switchTab(idx){
+        const tabs = document.querySelectorAll('.tab-item');
+        const panels = document.querySelectorAll('.form-panel');
+        tabs.forEach((item,i)=>{
+            item.classList.toggle('active',i===idx);
+        });
+        panels.forEach((item,i)=>{
+            item.classList.toggle('show',i===idx);
+        });
+    }
+
+    // 登录实时校验
+    document.getElementById('loginUser').addEventListener('input',function(){
+        let val = this.value.trim();
+        let err = document.getElementById('loginUserErr');
+        err.style.display = val && !userReg.test(val) ? 'block':'none';
+    });
+    document.getElementById('loginPwd').addEventListener('input',function(){
+        let val = this.value.trim();
+        let err = document.getElementById('loginPwdErr');
+        err.style.display = val && !pwdReg.test(val) ? 'block':'none';
+    });
+
+    // 注册实时校验
+    document.getElementById('regUser').addEventListener('input',function(){
+        let val = this.value.trim();
+        let err = document.getElementById('regUserErr');
+        err.style.display = val && !userReg.test(val) ? 'block':'none';
+    });
+    document.getElementById('regPwd').addEventListener('input',function(){
+        let val = this.value.trim();
+        let err = document.getElementById('regPwdErr');
+        err.style.display = val && !pwdReg.test(val) ? 'block':'none';
+        checkSamePwd();
+    });
+    document.getElementById('rePwd').addEventListener('input',checkSamePwd);
+    function checkSamePwd(){
+        let p1 = document.getElementById('regPwd').value.trim();
+        let p2 = document.getElementById('rePwd').value.trim();
+        let err = document.getElementById('rePwdErr');
+        err.style.display = (p1&&p2&&p1!==p2) ? 'block':'none';
+    }
+
+    // 登录逻辑
+    function login(){
+        let user = document.getElementById('loginUser').value.trim();
+        let pwd = document.getElementById('loginPwd').value.trim();
+        if(!user||!pwd){
+            alert('账号密码不能为空');
+            return;
+        }
+        if(!userReg.test(user)||!pwdReg.test(pwd)){
+            alert('账号密码格式错误');
+            return;
+        }
+        let userList = JSON.parse(localStorage.getItem('userData'))||[];
+        let ok = userList.some(item=>item.name===user&&item.pwd===pwd);
+        if(ok){
+            alert('登录成功');
+            location.href='index.html';
+        }else{
+            alert('账号或密码错误');
+        }
+    }
+
+    // 注册逻辑
+    function register(){
+        let user = document.getElementById('regUser').value.trim();
+        let pwd = document.getElementById('regPwd').value.trim();
+        let repwd = document.getElementById('rePwd').value.trim();
+        if(!user||!pwd||!repwd){
+            alert('信息不能为空');
+            return;
+        }
+        if(!userReg.test(user)||!pwdReg.test(pwd)){
+            alert('账号密码格式错误');
+            return;
+        }
+        if(pwd!==repwd){
+            alert('两次密码不一致');
+            return;
+        }
+        let userList = JSON.parse(localStorage.getItem('userData'))||[];
+        if(userList.some(item=>item.name===user)){
+            alert('账号已存在');
+            return;
+        }
+        userList.push({name:user,pwd:pwd});
+        localStorage.setItem('userData',JSON.stringify(userList));
+        alert('注册成功，请登录');
+        switchTab(0);
+    }
+
+    // 主题切换
+    function setTheme(theme) {
+        document.body.classList.remove('yellow-orange','blue');
+        if(theme !== 'default') document.body.classList.add(theme);
+        localStorage.setItem('webTheme', theme);
+    }
+
+    // 加载保存的主题
+    window.onload = function(){
+        const t = localStorage.getItem('webTheme');
+        if(t) setTheme(t);
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>取景地 · 蜡笔小新粉丝站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ====================== 主题颜色变量 ====================== */
+        :root {
+            --bg: #f5f0e8;
+            --card: #ffffff;
+            --text: #333;
+            --nav: #c41e3a;
+            --main: #c41e3a;
+            --tagBg: #fef7e0;
+        }
+
+        body.yellow-orange {
+            --bg: #fff3cd;
+            --card: #fff8e1;
+            --text: #856404;
+            --nav: #ffc107;
+            --main: #fd7e14;
+            --tagBg: #ffeeba;
+        }
+
+        body.blue {
+            --bg: #e3f2fd;
+            --card: #ffffff;
+            --text: #222;
+            --nav: #1976d2;
+            --main: #1976d2;
+            --tagBg: #bbdefb;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: all 0.3s;
+        }
+
+        /* ========== 导航栏 ========== */
+        .navbar {
+            background-color: var(--nav);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            color: #ffde00;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffde00;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--nav);
+            min-width: 140px;
+            top: 100%;
+            left: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 0.5rem 1rem;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .nav-links a.active {
+            color: #ffde00;
+            border-bottom: 2px solid #ffde00;
+        }
+
+        /* ========== 主内容 ========== */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: var(--main);
+        }
+
+        .page-header p {
+            color: var(--text);
+            opacity: 0.7;
+            font-size: 1.1rem;
+        }
+
+        /* ========== 短视频流轮播布局 ========== */
+        .carousel-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .carousel {
+            display: flex;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            background: var(--card);
+        }
+
+        .carousel-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .carousel-info {
+            padding: 1.2rem;
+        }
+
+        .carousel-title {
+            color: var(--main);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .carousel-tag {
+            background: var(--tagBg);
+            color: var(--main);
+            font-size: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+        }
+
+        .carousel-desc {
+            color: var(--text);
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+
+        /* 左右箭头 */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--main);
+            opacity: 0.8;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .carousel-btn.left {
+            left: -20px;
+        }
+
+        .carousel-btn.right {
+            right: -20px;
+        }
+
+        /* 指示器 */
+        .indicators {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ddd;
+            cursor: pointer;
+        }
+
+        .dot.active {
+            background: var(--main);
+        }
+
+        /* 回到顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--main);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 99;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+        }
+
+        /* 页脚 */
+        .footer {
+    background: var(--nav); /* 和导航栏同色，主题主色调 */
+    color: #fff; /* 白色文字，和导航栏文字一致 */
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border-top: 2px solid rgba(255,255,255,0.2); /* 加个细边框，更精致 */
+}
+
+        /* 主题按钮 */
+        .theme-group {
+            display: flex;
+            gap: 6px;
+        }
+        .theme-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .carousel-wrapper {
+                max-width: 100%;
+            }
+            .carousel-btn.left { left: 10px; }
+            .carousel-btn.right { right: 10px; }
+            .carousel-img { height: 250px; }
+            .nav-container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .container {
+                padding: 1rem;
+            }
+            .page-header h1 {
+                font-size: 1.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 导航栏 -->
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div style="display:flex; align-items:center; gap:8px;">
+  <!-- 放大版 MP4 装饰 -->
+  <video src="images/111.mp4" 
+         autoplay loop muted playsinline
+         style="width:60px; height:auto; pointer-events:none; background:transparent; transform:scale(1.1); transform-origin:center;"
+         alt="装饰动画"></video>
+
+  <a href="index.html" class="logo">蜡笔小新</a>
+</div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">首页</a></li>
+                <li class="dropdown">
+                    <a href="#">内容 ▼</a>
+                    <div class="dropdown-content">
+                        <a href="characters.html">角色列表</a>
+                        <a href="works.html">剧场联动</a>
+                        <a href="locations.html">取景地</a>
+                        <a href="merchandise.html">品牌周边</a>
+                        <a href="author.html">作者与创作背景</a>
+                    </div>
+                </li>
+                <li><a href="login.html">账号中心</a></li>
+                <li><a href="comment.html">粉丝留言</a></li>
+            </ul>
+
+
+        <!-- 主题切换按钮 -->
+        <div class="theme-group">
+            <button class="theme-btn" style="background:#c41e3a" onclick="setTheme('default')" title="默认红"></button>
+            <button class="theme-btn" style="background:#ffc107" onclick="setTheme('yellow-orange')" title="小新黄橙"></button>
+            <button class="theme-btn" style="background:#1976d2" onclick="setTheme('blue')" title="春日部蓝"></button>
+        </div>
+    </div>
+</nav>
+
+<!-- 主内容 -->
+<div class="container">
+    <div class="page-header">
+        <h1> 蜡笔小新 · 春日部取景地</h1>
+        <p>走进动画世界，打卡小新生活的真实小镇</p>
+    </div>
+
+    <!-- 短视频流轮播 -->
+    <div class="carousel-wrapper">
+        <button class="carousel-btn left" onclick="prevSlide()">‹</button>
+        <div class="carousel" id="carousel">
+            <!-- 卡片1 -->
+            <div class="carousel-item">
+                <img class="carousel-img" src="images/l1.jpg" alt="春日部市">
+                <div class="carousel-info">
+                    <span class="carousel-tag">春日部市</span>
+                    <h3 class="carousel-title">小新的故乡 · 日本春日部市</h3>
+                    <p class="carousel-desc">春日部市是蜡笔小新的原型城市，位于埼玉县，街道、公园、住宅完全还原动画，是全球粉丝的朝圣地。</p>
+                </div>
+            </div>
+            <!-- 卡片2 -->
+            <div class="carousel-item">
+                <img class="carousel-img" src="images/l2.jpg" alt="双叶幼稚园">
+                <div class="carousel-info">
+                    <span class="carousel-tag">双叶幼稚园</span>
+                    <h3 class="carousel-title">向日葵班 · 小新上学的地方</h3>
+                    <p class="carousel-desc">动画里的双叶幼稚园真实存在，春日部的幼稚园外观可爱，充满童年回忆。</p>
+                </div>
+            </div>
+            <!-- 卡片3 -->
+            <div class="carousel-item">
+                <img class="carousel-img" src="images/l3.jpg" alt="春日部站">
+                <div class="carousel-info">
+                    <span class="carousel-tag">春日部站</span>
+                    <h3 class="carousel-title">小新一家出门的车站</h3>
+                    <p class="carousel-desc">东武铁道春日部站，站内全是小新主题装饰，车站商店也有小新周边。</p>
+                </div>
+            </div>
+            <!-- 卡片4 -->
+            <div class="carousel-item">
+                <img class="carousel-img" src="images/l4.jpg" alt="春日部公园">
+                <div class="carousel-info">
+                    <span class="carousel-tag">春日部公园</span>
+                    <h3 class="carousel-title">小新和伙伴玩耍的公园</h3>
+                    <p class="carousel-desc">动画里最常出现的公园，滑梯、草地、长椅全部真实还原，超治愈。</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-btn right" onclick="nextSlide()">›</button>
+
+        <!-- 指示器 -->
+        <div class="indicators" id="indicators"></div>
+    </div>
+</div>
+
+<!-- 回到顶部按钮 -->
+<div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<!-- 页脚 -->
+  <div class="footer">
+    <p>© 2026 小刘制作 · 蜡笔小新粉丝站 | 仅供学习交流使用</p>
+    <p class="contact">联系方式：<a href="mailto:2857097430@qq.com">2857097430@qq.com</a></p>
+</div>
+
+<script>
+    // 轮播逻辑
+    const carousel = document.getElementById('carousel');
+    const items = document.querySelectorAll('.carousel-item');
+    const indicators = document.getElementById('indicators');
+    let currentIndex = 0;
+
+    // 创建指示器
+    items.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (i === 0 ? ' active' : '');
+        dot.onclick = () => goToSlide(i);
+        indicators.appendChild(dot);
+    });
+
+    function updateIndicators() {
+        document.querySelectorAll('.dot').forEach((dot, i) => {
+            dot.classList.toggle('active', i === currentIndex);
+        });
+    }
+
+    function goToSlide(index) {
+        currentIndex = index;
+        carousel.scrollTo({ left: index * carousel.clientWidth, behavior: 'smooth' });
+        updateIndicators();
+    }
+
+    function nextSlide() {
+        currentIndex = (currentIndex + 1) % items.length;
+        goToSlide(currentIndex);
+    }
+
+    function prevSlide() {
+        currentIndex = (currentIndex - 1 + items.length) % items.length;
+        goToSlide(currentIndex);
+    }
+
+    // 自动轮播
+    setInterval(nextSlide, 4000);
+
+    // 回到顶部
+    window.addEventListener('scroll', () => {
+        const btn = document.getElementById('backToTop');
+        btn.classList.toggle('show', window.scrollY > 300);
+    });
+
+    // 主题切换
+    function setTheme(theme) {
+        document.body.classList.remove('yellow-orange','blue');
+        if(theme !== 'default') document.body.classList.add(theme);
+        localStorage.setItem('webTheme', theme);
+    }
+
+    // 加载保存的主题
+    window.onload = function(){
+        const t = localStorage.getItem('webTheme');
+        if(t) setTheme(t);
+    }
+</script>
+</body>
+</html>

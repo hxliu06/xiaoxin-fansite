@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>留言板 · 蜡笔小新粉丝站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f5f0e8;
+            --card: #ffffff;
+            --text: #333;
+            --nav: #c41e3a;
+            --main: #c41e3a;
+            --tagBg: #fef7e0;
+        }
+
+        body.yellow-orange {
+            --bg: #fff3cd;
+            --card: #fff8e1;
+            --text: #856404;
+            --nav: #ffc107;
+            --main: #fd7e14;
+            --tagBg: #ffeeba;
+        }
+
+        body.blue {
+            --bg: #e3f2fd;
+            --card: #ffffff;
+            --text: #222;
+            --nav: #1976d2;
+            --main: #1976d2;
+            --tagBg: #bbdefb;
+        }
+
+        body {
+            font-family: 'Segoe UI', Microsoft YaHei, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: all 0.3s;
+        }
+
+        .navbar {
+            background: var(--nav);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            color: #ffde00;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffde00;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--nav);
+            min-width: 140px;
+            top: 100%;
+            left: 0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 0.5rem 1rem;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .nav-links a.active {
+            color: #ffde00;
+            border-bottom: 2px solid #ffde00;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .sidebar {
+            width: 260px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .sidebar-card {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .sidebar-title {
+            color: var(--main);
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .stats-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4rem 0;
+            font-size: 0.95rem;
+        }
+
+        .sidebar-text {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .content {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .publish-box {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .publish-box textarea {
+            width: 100%;
+            height: 100px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 0.95rem;
+            resize: none;
+            margin-bottom: 10px;
+        }
+
+        .publish-btn {
+            background: var(--main);
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            float: right;
+        }
+
+        .comment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .comment-item {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .comment-name {
+            font-weight: bold;
+            color: var(--main);
+            margin-bottom: 4px;
+        }
+
+        .comment-time {
+            font-size: 0.8rem;
+            color: #999;
+            margin-bottom: 6px;
+        }
+
+        .comment-content {
+            font-size: 0.95rem;
+            color: #444;
+        }
+
+       .footer {
+    background: var(--nav); /* 和导航栏同色，主题主色调 */
+    color: #fff; /* 白色文字，和导航栏文字一致 */
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border-top: 2px solid rgba(255,255,255,0.2); /* 加个细边框，更精致 */
+}
+
+        .theme-group {
+            display: flex;
+            gap: 6px;
+        }
+
+        .theme-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+        }
+
+        .clear {
+            clear: both;
+        }
+
+/* 留言成功弹窗样式 */
+.modal-overlay {
+    display: none; /* 默认隐藏 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+.modal-box {
+    background: white;
+    border-radius: 16px;
+    padding: 2rem;
+    text-align: center;
+    width: 90%;
+    max-width: 500px; /* 这里改大了，让弹窗更宽 */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.modal-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    overflow: hidden; /* 保证头像是圆形 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.modal-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 防止头像变形 */
+}
+.modal-title {
+    color: var(--main);
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+.modal-text {
+    color: #555;
+    font-size: 1rem;
+    margin-bottom: 1.8rem;
+    line-height: 1.8;
+}
+.modal-btn {
+    background: var(--main);
+    color: white;
+    border: none;
+    padding: 12px 32px;
+    border-radius: 24px;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div style="display:flex; align-items:center; gap:8px;">
+  <!-- 放大版 MP4 装饰 -->
+  <video src="images/111.mp4" 
+         autoplay loop muted playsinline
+         style="width:60px; height:auto; pointer-events:none; background:transparent; transform:scale(1.1); transform-origin:center;"
+         alt="装饰动画"></video>
+
+  <a href="index.html" class="logo">蜡笔小新</a>
+</div>
+            <ul class="nav-links">
+                <li><a href="index.html">首页</a></li>
+                <li class="dropdown">
+                    <a href="#">内容 ▼</a>
+                    <div class="dropdown-content">
+                        <a href="characters.html">角色列表</a>
+                        <a href="works.html">剧场联动</a>
+                        <a href="locations.html">取景地</a>
+                        <a href="merchandise.html">品牌周边</a>
+                        <a href="author.html">作者与创作背景</a>
+                    </div>
+                </li>
+                <li><a href="login.html">账号中心</a></li>
+                <li><a href="comment.html" class="active">粉丝留言</a></li>
+            </ul>
+            <div class="theme-group">
+                <button class="theme-btn" style="background:#c41e3a" onclick="setTheme('default')"></button>
+                <button class="theme-btn" style="background:#ffc107" onclick="setTheme('yellow-orange')"></button>
+                <button class="theme-btn" style="background:#1976d2" onclick="setTheme('blue')"></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <h3 class="sidebar-title"> 留言统计</h3>
+                <div class="stats-item">
+                    <span class="stats-label">总留言数</span>
+                    <span class="stats-value" id="totalNum">3</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">今日留言</span>
+                    <span class="stats-value">0</span>
+                </div>
+                <div class="stats-item">
+                    <span class="stats-label">活跃用户</span>
+                    <span class="stats-value">3</span>
+                </div>
+            </div>
+            <div class="sidebar-card">
+                <h3 class="sidebar-title"> 留言小提示</h3>
+                <p class="sidebar-text">
+                    欢迎分享你和小新的故事、难忘的台词或回忆。文明发言，一起守护童年快乐！
+                </p>
+            </div>
+        </aside>
+
+        <div class="content">
+            <div class="publish-box">
+                <input type="text" id="userName" placeholder="请输入用户名" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin-bottom:10px;">
+                <textarea id="msgContent" placeholder="来说点什么吧～"></textarea>
+                <button class="publish-btn" onclick="sendMsg()">发布留言</button>
+                <div class="clear"></div>
+            </div>
+            <div class="comment-list" id="commentList"></div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+  <div class="footer">
+    <p>© 2026 小刘制作 · 蜡笔小新粉丝站 | 仅供学习交流使用</p>
+    <p class="contact">联系方式：<a href="mailto:2857097430@qq.com">2857097430@qq.com</a></p>
+</div>
+
+    <script>
+        // 初始化默认留言
+        let defaultMsg = [
+            {name:"不愿意透露姓名的忠实粉丝",time:"2026-05-01",content:"蜡笔小新永远是我的快乐源泉！"},
+            {name:"小新",time:"2026-05-22",content:"如果哪天你不开心惹，记得来看看我哦！"},
+            {name:"春日部防卫队",time:"2025-01-01",content:"全站最棒！"}
+        ];
+
+        // 获取本地留言数据
+        function getMsgData(){
+            let data = localStorage.getItem("msgList");
+            return data ? JSON.parse(data) : defaultMsg;
+        }
+
+        // 渲染留言列表
+        function renderMsg(){
+            let list = getMsgData();
+            let html = "";
+            list.forEach(item=>{
+                html += `
+                <div class="comment-item">
+                    <div class="comment-name">${item.name}</div>
+                    <div class="comment-time">${item.time}</div>
+                    <div class="comment-content">${item.content}</div>
+                </div>
+                `;
+            })
+            document.getElementById("commentList").innerHTML = html;
+            document.getElementById("totalNum").innerText = list.length;
+        }
+
+        // 发布留言
+        function sendMsg() {
+            let uname = document.getElementById('userName').value.trim();
+            let content = document.getElementById('msgContent').value.trim();
+            if (!uname) {
+                alert("请填写用户名");
+                return;
+            }
+            if (!content) {
+                alert("请输入内容");
+                return;
+            }
+            let date = new Date();
+            let time = `${date.getFullYear()}-${date.getMonth()+1}-${date.getDate()}`;
+            let newMsg = {name:uname,time:time,content:content};
+            let msgArr = getMsgData();
+            msgArr.unshift(newMsg);
+            localStorage.setItem("msgList",JSON.stringify(msgArr));
+            renderMsg();
+            document.getElementById('msgContent').value = "";
+            document.getElementById('userName').value = "";
+
+         // 留言成功，弹出窗口
+          document.getElementById('successModal').style.display = 'flex';
+        }
+
+// 关闭弹窗的函数
+function closeModal() {
+    document.getElementById('successModal').style.display = 'none';
+}
+        // 主题切换
+        function setTheme(theme) {
+            document.body.classList.remove('yellow-orange', 'blue');
+            if (theme !== 'default') document.body.classList.add(theme);
+            localStorage.setItem('webTheme', theme);
+        }
+
+        window.onload = function () {
+            renderMsg();
+            const t = localStorage.getItem('webTheme');
+            if (t) setTheme(t);
+        }
+    </script>
+
+<!-- 留言成功弹窗 -->
+<div class="modal-overlay" id="successModal">
+    <div class="modal-box">
+        <div class="modal-icon">
+            <img src="images/avator.jpg" alt="头像">
+        </div>
+        <div class="modal-title">谢谢留言！</div>
+        <div class="modal-text">
+            你的喜爱是我们最大的动力~ 蜡笔小新收到你的心意啦！
+        </div>
+        <button class="modal-btn" onclick="closeModal()">关闭</button>
+    </div>
+</div>
+
+</body>
+</html>

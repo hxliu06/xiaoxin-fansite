@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>作者介绍 · 臼井仪人 · 蜡笔小新粉丝站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ====================== 主题颜色变量 ====================== */
+        :root {
+            --bg: #f5f0e8;
+            --card: #ffffff;
+            --text: #333;
+            --nav: #c41e3a;
+            --main: #c41e3a;
+            --tagBg: #fef7e0;
+            --line: #eee;
+        }
+
+        body.yellow-orange {
+            --bg: #fff3cd;
+            --card: #fff8e1;
+            --text: #856404;
+            --nav: #ffc107;
+            --main: #fd7e14;
+            --tagBg: #ffeeba;
+            --line: #ffc107;
+        }
+
+        body.blue {
+            --bg: #e3f2fd;
+            --card: #ffffff;
+            --text: #222;
+            --nav: #1976d2;
+            --main: #1976d2;
+            --tagBg: #bbdefb;
+            --line: #bbdefb;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: all 0.3s;
+        }
+
+        /* ========== 导航栏 ========== */
+        .navbar {
+            background-color: var(--nav);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            color: #ffde00;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffde00;
+        }
+
+        /* 下拉菜单 */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--nav);
+            min-width: 120px;
+            top: 100%;
+            left: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 0.5rem 1rem;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* 当前页高亮 */
+        .nav-links a.active {
+            color: #ffde00;
+            border-bottom: 2px solid #ffde00;
+        }
+
+        /* ========== 主内容区 - 标准F型布局 ========== */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* 第一行：头部信息（横跨全宽） */
+        .author-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid var(--main);
+            padding-bottom: 1.5rem;
+        }
+
+        .author-header h1 {
+            font-size: 2.5rem;
+            color: var(--main);
+        }
+
+        .author-header .subtitle {
+            font-size: 1.1rem;
+            color: var(--text);
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        /* 第二行：头像区（左侧固定宽） */
+        .author-profile {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .author-avatar {
+            flex: 0 0 200px;
+            text-align: center;
+        }
+
+        .author-avatar img {
+            width: 100%;
+            max-width: 180px;
+            border-radius: 50%;
+            border: 4px solid var(--main);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .author-info-card {
+            flex: 1;
+            background: var(--card);
+            padding: 1.2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .author-info-card h3 {
+            color: var(--main);
+            margin-bottom: 0.8rem;
+            border-left: 4px solid var(--main);
+            padding-left: 0.8rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem 1rem;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .info-label {
+            font-weight: bold;
+            min-width: 70px;
+            color: var(--text);
+            opacity: 0.8;
+        }
+
+        /* F型核心：章节标题在左，内容在右 */
+        .author-section {
+            display: flex;
+            gap: 2rem;
+            background: var(--card);
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* 左侧固定宽度的标题栏 */
+        .section-title {
+            flex: 0 0 160px;
+            color: var(--main);
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-right: 2px solid var(--line);
+            padding-right: 1rem;
+            display: flex;
+            align-items: flex-start;
+            padding-top: 0.2rem;
+        }
+
+        /* 右侧内容区 */
+        .section-content {
+            flex: 1;
+        }
+
+        .section-content p {
+            margin-bottom: 0.8rem;
+            text-indent: 2em;
+        }
+
+        .timeline {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .timeline li {
+            padding: 0.5rem 0;
+            border-left: 3px solid var(--main);
+            padding-left: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .fun-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .fact-card {
+            background: var(--tagBg);
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* 回到顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--main);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            z-index: 99;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+        }
+
+        /* 页脚 */
+        .footer {
+    background: var(--nav); /* 和导航栏同色，主题主色调 */
+    color: #fff; /* 白色文字，和导航栏文字一致 */
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border-top: 2px solid rgba(255,255,255,0.2); /* 加个细边框，更精致 */
+}
+
+        /* 主题切换按钮 */
+        .theme-group {
+            display: flex;
+            gap: 6px;
+        }
+        .theme-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        /* 响应式适配：小屏幕变回上下布局 */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .author-profile {
+                flex-direction: column;
+                align-items: center;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 1rem;
+            }
+            .author-section {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .section-title {
+                flex: unset;
+                border-right: none;
+                border-bottom: 2px solid var(--line);
+                padding-right: 0;
+                padding-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 公共导航栏 -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div style="display:flex; align-items:center; gap:8px;">
+  <!-- 放大版 MP4 装饰 -->
+  <video src="images/111.mp4" 
+         autoplay loop muted playsinline
+         style="width:60px; height:auto; pointer-events:none; background:transparent; transform:scale(1.1); transform-origin:center;"
+         alt="装饰动画"></video>
+
+  <a href="index.html" class="logo">蜡笔小新</a>
+</div>
+        <ul class="nav-links">
+            <li><a href="index.html">首页</a></li>
+            <li class="dropdown">
+                <a href="#">内容 ▼</a>
+                <div class="dropdown-content">
+                    <a href="characters.html">角色列表</a>
+                    <a href="works.html">剧场联动</a>
+                    <a href="locations.html">取景地</a>
+                    <a href="merchandise.html">品牌周边</a>
+                    <a href="author.html" class="active">作者与创作背景</a>
+                </div>
+            </li>
+            <li><a href="login.html">登录</a></li>
+            <li><a href="comment.html">粉丝留言</a></li>
+        </ul>
+
+        <!-- 主题切换按钮（已放入导航栏） -->
+        <div class="theme-group">
+            <button class="theme-btn" style="background:#c41e3a" onclick="setTheme('default')" title="默认红"></button>
+            <button class="theme-btn" style="background:#ffc107" onclick="setTheme('yellow-orange')" title="小新黄橙"></button>
+            <button class="theme-btn" style="background:#1976d2" onclick="setTheme('blue')" title="春日部蓝"></button>
+        </div>
+    </div>
+</nav>
+
+    <!-- 主内容 - 标准F型布局 -->
+    <div class="container">
+        <!-- 第1行：头部（全宽） -->
+        <div class="author-header">
+            <h1>臼井仪人</h1>
+            <p class="subtitle">Yoshito Usui · 1958-2009 · 《蜡笔小新》之父</p>
+        </div>
+
+        <!-- 第2行：头像+基本信息（左侧固定宽区） -->
+        <div class="author-profile">
+            <div class="author-avatar">
+                <img src="images/photo1.png" alt="臼井仪人">
+            </div>
+            <div class="author-info-card">
+                <h3> 基本信息</h3>
+                <div class="info-grid">
+                    <div class="info-item"><span class="info-label">姓名</span><span>臼井仪人（うすい よしと）</span></div>
+                    <div class="info-item"><span class="info-label">生卒</span><span>1958.4.21 - 2009.9.11</span></div>
+                    <div class="info-item"><span class="info-label">出生地</span><span>日本静冈县静冈市</span></div>
+                    <div class="info-item"><span class="info-label">职业</span><span>漫画家</span></div>
+                    <div class="info-item"><span class="info-label">代表作</span><span>《蜡笔小新》《秀逗妈妈月美》</span></div>
+                    <div class="info-item"><span class="info-label">奖项</span><span>日本漫画家协会奖优秀奖</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第3行：生平经历（左侧标题+右侧内容） -->
+        <div class="author-section">
+            <div class="section-title"> 生平经历</div>
+            <div class="section-content">
+                <ul class="timeline">
+                    <li><strong>1958年</strong> 出生于日本静冈县静冈市。</li>
+                    <li><strong>1977年</strong> 高中毕业后进入设计专门学校学习。</li>
+                    <li><strong>1980年代</strong> 在广告公司工作，同时向漫画杂志投稿。</li>
+                    <li><strong>1987年</strong> 以《不良百货公司物语》正式出道。</li>
+                    <li><strong>1990年</strong> 开始在《周刊Weekly漫画Action》连载《蜡笔小新》。</li>
+                    <li><strong>1992年</strong> 《蜡笔小新》动画化，收视率一度超过20%。</li>
+                    <li><strong>2009年</strong> 登山遇难去世，享年51岁。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 第4行：创作背景（左侧标题+右侧内容） -->
+        <div class="author-section">
+            <div class="section-title">创作背景与灵感</div>
+            <div class="section-content">
+                <p>臼井仪人曾表示，《蜡笔小新》的灵感来源于他对自己孩子的观察。他发现小孩子常常说出意想不到的“大人话”，于是创造了小新这个口无遮拦却又天真善良的角色。</p>
+                <p>最初，《蜡笔小新》定位为面向成年人的搞笑漫画，后来因为吸引了大量儿童观众，逐渐调整风格，成为国民级的全年龄作品。小新的名字“しんちゃん”取自“新しい”（新的），有“新世代”的寓意。</p>
+                <p>野原一家反映了日本普通家庭的真实面貌——背着房贷的父亲、操持家务的母亲、调皮的孩子，这种真实感让读者产生强烈共鸣。</p>
+            </div>
+        </div>
+
+        <!-- 第5行：作品影响（左侧标题+右侧内容） -->
+        <div class="author-section">
+            <div class="section-title"> 作品影响与成就</div>
+            <div class="section-content">
+                <p><strong>漫画销量：</strong>日本国内累计超过5000万册。</p>
+                <p><strong>动画播放：</strong>1992年开播，至今30+年，播出超过1200集，是日本最长寿的动画之一。</p>
+                <p><strong>全球传播：</strong>被翻译成30多种语言，在50多个国家和地区播出。</p>
+                <p><strong>剧场版电影：</strong>每年一部，已连续推出30余部。</p>
+                <p><strong>文化影响：</strong>小新的口头禅“哦~”曾入选日本年度流行语，春日部市成为全球粉丝的朝圣地。</p>
+            </div>
+        </div>
+
+        <!-- 第6行：去世后的延续（左侧标题+右侧内容） -->
+        <div class="author-section">
+            <div class="section-title"> 作者去世之后</div>
+            <div class="section-content">
+                <p>2009年臼井仪人去世后，助手团队以“臼井仪人＆UY工作室”的名义继续创作《蜡笔小新》漫画。动画制作由朝日电视台和SHIN-EI动画继续推进，每年一部的剧场版电影从未中断。</p>
+                <p>作品延续原作的精神内核，保留了小新的天真与幽默，同时不断加入新的时代元素。截至2026年，《蜡笔小新》依然是日本最具影响力的动漫IP之一。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 回到顶部按钮 -->
+    <div class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        ↑
+    </div>
+
+    <!-- 页脚 -->
+  <div class="footer">
+    <p>© 2026 小刘制作 · 蜡笔小新粉丝站 | 仅供学习交流使用</p>
+    <p class="contact">联系方式：<a href="mailto:2857097430@qq.com">2857097430@qq.com</a></p>
+</div>
+
+    <script>
+        // 回到顶部
+        window.addEventListener('scroll', function() {
+            const btn = document.getElementById('backToTop');
+            btn.classList.toggle('show', window.scrollY > 300);
+        });
+
+        // 主题切换
+        function setTheme(theme) {
+            document.body.classList.remove('yellow-orange','blue');
+            if(theme !== 'default') document.body.classList.add(theme);
+            localStorage.setItem('webTheme', theme);
+        }
+
+        // 加载保存的主题
+        window.onload = function(){
+            const t = localStorage.getItem('webTheme');
+            if(t) setTheme(t);
+        }
+    </script>
+</body>
+</html>

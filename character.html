@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>角色详情 · 蜡笔小新粉丝站</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f5f0e8;
+            --card: #ffffff;
+            --text: #333;
+            --nav: #c41e3a;
+            --main: #c41e3a;
+            --tagBg: #fef7e0;
+        }
+
+        body.yellow-orange {
+            --bg: #fff3cd;
+            --card: #fff8e1;
+            --text: #856404;
+            --nav: #ffc107;
+            --main: #fd7e14;
+            --tagBg: #ffeeba;
+        }
+
+        body.blue {
+            --bg: #e3f2fd;
+            --card: #ffffff;
+            --text: #222;
+            --nav: #1976d2;
+            --main: #1976d2;
+            --tagBg: #bbdefb;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            transition: all 0.3s;
+        }
+
+        .navbar {
+            background-color: var(--nav);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            color: #ffde00;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffde00;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--nav);
+            min-width: 120px;
+            top: 100%;
+            left: 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            border-radius: 4px;
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 0.5rem 1rem;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .nav-links a.active {
+            color: #ffde00;
+            border-bottom: 2px solid #ffde00;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .detail-wrapper {
+            background: var(--card);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .detail-left {
+            flex: 1;
+            min-width: 280px;
+            background: var(--tagBg);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .detail-left img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .detail-right {
+            flex: 1.5;
+            min-width: 280px;
+            padding: 2rem;
+        }
+
+        .character-name {
+            font-size: 2rem;
+            color: var(--main);
+            margin-bottom: 0.3rem;
+        }
+
+        .character-enname {
+            color: #999;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .info-row {
+            display: flex;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .info-label {
+            font-weight: bold;
+            width: 90px;
+            color: var(--main);
+        }
+
+        .info-value {
+            flex: 1;
+            color: #555;
+        }
+
+        .quote-box {
+            background: var(--tagBg);
+            padding: 1rem;
+            border-radius: 12px;
+            margin: 1rem 0;
+            font-style: italic;
+            color: var(--main);
+            text-align: center;
+        }
+
+        .description {
+            line-height: 1.8;
+            color: #444;
+            margin-top: 1rem;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.5rem 1.5rem;
+            background: var(--main);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: background 0.3s;
+        }
+
+        .back-btn:hover {
+            filter: brightness(0.9);
+        }
+
+        /* 留言样式 */
+        .comment-section {
+            background: var(--card);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .comment-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .comment-btn {
+            background: var(--main);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .comment-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comment-name {
+            font-weight: bold;
+            color: var(--main);
+        }
+
+        .comment-time {
+            font-size: 12px;
+            color: #999;
+            margin-left: 8px;
+        }
+
+        .footer {
+            background: var(--nav);
+            color: #fff;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-top: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .theme-group {
+            display: flex;
+            gap: 6px;
+        }
+        .theme-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+            .container {
+                padding: 1rem;
+            }
+            .character-name {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div style="display:flex; align-items:center; gap:8px;">
+  <!-- 放大版 MP4 装饰 -->
+  <video src="images/111.mp4" 
+         autoplay loop muted playsinline
+         style="width:60px; height:auto; pointer-events:none; background:transparent; transform:scale(1.1); transform-origin:center;"
+         alt="装饰动画"></video>
+
+  <a href="index.html" class="logo">蜡笔小新</a>
+</div>
+        <ul class="nav-links">
+            <li><a href="index.html">首页</a></li>
+            <li class="dropdown">
+                <a href="#">内容 ▼</a>
+                <div class="dropdown-content">
+                    <a href="characters.html">角色列表</a>
+                    <a href="works.html">剧场联动</a>
+                    <a href="locations.html">取景地</a>
+                    <a href="merchandise.html">品牌周边</a>
+                    <a href="author.html">作者与创作背景</a>
+                </div>
+            </li>
+            <li><a href="login.html">登录</a></li>
+            <li><a href="comment.html">粉丝留言</a></li>
+        </ul>
+
+        <div class="theme-group">
+            <button class="theme-btn" style="background:#c41e3a" onclick="setTheme('default')"></button>
+            <button class="theme-btn" style="background:#ffc107" onclick="setTheme('yellow-orange')"></button>
+            <button class="theme-btn" style="background:#1976d2" onclick="setTheme('blue')"></button>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <div id="detailContent" class="detail-wrapper">加载中...</div>
+
+    <!-- 留言区 -->
+    <div class="comment-section" id="commentSection"></div>
+</div>
+
+<div class="footer">
+    <p>© 2026 小刘制作 · 蜡笔小新粉丝站</p>
+    <p>联系方式：2857097430@qq.com</p>
+</div>
+
+<script>
+    // 角色数据
+    const characters = [
+        {id:1,name:"野原新之助",enName:"Shinnosuke Nohara",age:"5岁",birthday:"7月22日",constellation:"巨蟹座",height:"105.2cm",hobby:"看动感超人、吃巧克力饼干",weakness:"青椒",catchphrase:"动感超人！",family:"爸爸广志、妈妈美冴、妹妹小葵",description:"向日葵班的小霸王。",cover:"images/cc1.jpg"},
+        {id:2,name:"野原广志",enName:"Hiroshi Nohara",age:"35岁",birthday:"3月11日",constellation:"双鱼座",height:"180cm",hobby:"打高尔夫球",weakness:"美冴的怒火",catchphrase:"美伢、小新、小葵，我回来了~",family:"妻子美冴、儿子小新、女儿小葵",description:"双叶商事课长。",cover:"images/cc2.jpg"},
+        {id:3,name:"野原美冴",enName:"Misae Nohara",age:"29岁",birthday:"9月20日",constellation:"处女座",height:"160cm",hobby:"购物购物go shopping",weakness:"小新",catchphrase:"新之助！！！",family:"丈夫广志、儿子小新、女儿小葵",description:"家庭主妇。",cover:"images/cc3.jpg"},
+        {id:4,name:"野原向日葵",enName:"Himawari Nohara",age:"0岁",birthday:"9月27日",constellation:"天秤座",height:"约70cm",hobby:"亮晶晶的珠宝",weakness:"肚子饿",catchphrase:"还不会说话",family:"爸爸广志、妈妈美冴、哥哥小新",description:"是可爱的小宝宝。",cover:"images/cc4.jpg"},
+        {id:5,name:"风间彻",enName:"Toru Kazama",age:"5岁",birthday:"8月16日",constellation:"狮子座",height:"104.5cm",hobby:"学英语",weakness:"小新",catchphrase:"可爱ppp",family:"爸妈",description:"精英派，是可爱p的忠实粉丝。",cover:"images/cc5.jpg"},
+        {id:6,name:"樱田妮妮",enName:"Nini Sakurada",age:"5岁",birthday:"4月8日",constellation:"白羊座",height:"105cm",hobby:"扮家家酒",weakness:"被拒绝",catchphrase:"大家快点来玩办家家酒吧！",family:"爸妈",description:"有点小霸道但很其实温柔的女孩。",cover:"images/cc6.jpg"},
+        {id:7,name:"佐藤正男",enName:"Masao Sato",age:"5岁",birthday:"2月28日",constellation:"双鱼座",height:"103cm",hobby:"画画",weakness:"胆小",catchphrase:"昵称是和本人极为相似的饭团",family:"妈妈",description:"善良。",cover:"images/cc7.jpg"},
+        {id:8,name:"阿呆",enName:"Bo-chan",age:"5岁",birthday:"6月1日",constellation:"双子座",height:"104cm",hobby:"收集石头",weakness:"感冒",catchphrase:"...",family:"妈妈",description:"哲学家。",cover:"images/cc8.jpg"}
+    ];
+
+    // 获取ID
+    function getID() {
+        return parseInt(new URLSearchParams(location.search).get("id"));
+    }
+
+    // 点赞数
+    function getLikes(id) {
+        const d = JSON.parse(localStorage.getItem("charVote")) || {total:{}};
+        return d.total[id] || 0;
+    }
+
+    // 渲染详情
+    function renderDetail() {
+        const id = getID();
+        const c = characters.find(x => x.id === id);
+        if (!c) { document.getElementById("detailContent").innerHTML = "<div style='padding:2rem'>角色不存在</div>"; return; }
+
+        document.getElementById("detailContent").innerHTML = `
+        <div class="detail-left">
+            <img src="${c.cover}" onerror="this.src='https://picsum.photos/300/300'">
+        </div>
+        <div class="detail-right">
+            <h1 class="character-name">${c.name}</h1>
+            <div class="character-enname">${c.enName}</div>
+            <div class="info-row"><div class="info-label">年龄</div><div class="info-value">${c.age}</div></div>
+            <div class="info-row"><div class="info-label">生日</div><div class="info-value">${c.birthday}</div></div>
+            <div class="info-row"><div class="info-label">星座</div><div class="info-value">${c.constellation}</div></div>
+            <div class="info-row"><div class="info-label">身高</div><div class="info-value">${c.height}</div></div>
+            <div class="info-row"><div class="info-label">爱好</div><div class="info-value">${c.hobby}</div></div>
+            <div class="info-row"><div class="info-label">❤️ 人气</div><div class="info-value">${getLikes(c.id)}</div></div>
+            <div class="quote-box">${c.catchphrase}</div>
+            <div class="description">${c.description}</div>
+            <a href="characters.html" class="back-btn">← 返回列表</a>
+        </div>`;
+    }
+
+    // 留言
+    function getComments() {
+        return JSON.parse(localStorage.getItem("charComments")) || {};
+    }
+
+    function addComment() {
+        const id = getID();
+        const name = document.getElementById("userName").value.trim();
+        const content = document.getElementById("userComment").value.trim();
+        if (!name || !content) { alert("请输入名字和留言"); return; }
+        const all = getComments();
+        if (!all[id]) all[id] = [];
+        all[id].push({ name, content, time: new Date().toLocaleString() });
+        localStorage.setItem("charComments", JSON.stringify(all));
+        renderComments();
+    }
+
+    function renderComments() {
+        const id = getID();
+        const list = getComments()[id] || [];
+        const sec = document.getElementById("commentSection");
+        sec.innerHTML = `
+        <h3 style="margin-bottom:10px;color:var(--main)">💬 角色留言区</h3>
+        <input class="comment-input" id="userName" placeholder="输入你的名字">
+        <input class="comment-input" id="userComment" placeholder="说点什么…">
+        <button class="comment-btn" onclick="addComment()">发表留言</button>
+        <div style="margin-top:16px">${list.map(i => `
+        <div class="comment-item">
+            <span class="comment-name">${i.name}</span>
+            <span class="comment-time">${i.time}</span>
+            <div>${i.content}</div>
+        </div>`).join('')}</div>`;
+    }
+
+    // 启动
+    renderDetail();
+    renderComments();
+
+    // 主题
+    function setTheme(t) {
+        document.body.classList.remove("yellow-orange","blue");
+        if (t!=="default") document.body.classList.add(t);
+        localStorage.setItem("webTheme",t);
+    }
+    window.onload = ()=>{
+        const t=localStorage.getItem("webTheme");
+        if(t)setTheme(t);
+    }
+</script>
+</body>
+</html>
